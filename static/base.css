@@ -1,0 +1,48 @@
+/* Portal Saúde & Bem-Estar — base global */
+:root {
+  --verde-950: #103b32;
+  --verde-900: #164b3e;
+  --verde-800: #1d6250;
+  --verde-700: #24765f;
+  --verde-600: #2e8b6d;
+  --verde-100: #e7f4ee;
+  --verde-50: #f4faf6;
+  --texto: #20312b;
+  --texto-suave: #687a72;
+  --fundo: #f5f8f6;
+  --branco: #fff;
+  --borda: #dfe9e3;
+  --sombra: 0 12px 34px rgba(20, 65, 49, .08);
+  --raio: 18px;
+  --transicao: .22s ease;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: var(--fundo);
+  color: var(--texto);
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+img { max-width: 100%; height: auto; }
+a { color: var(--verde-700); text-decoration: none; }
+a:hover { color: var(--verde-900); }
+button, input, select, textarea { font: inherit; }
+button, a { -webkit-tap-highlight-color: transparent; }
+button { cursor: pointer; }
+:focus-visible { outline: 3px solid rgba(46,139,109,.3); outline-offset: 3px; }
+.conteudo { width: min(1160px, calc(100% - 40px)); margin: 0 auto; padding: 38px 0 64px; flex: 1; }
+.rodape {
+  padding: 24px 20px; text-align: center; color: var(--texto-suave);
+  border-top: 1px solid var(--borda); background: #fff; font-size: .9rem;
+}
+.rodape p { margin: 0; }
+::selection { background: #cce9d9; color: var(--verde-950); }
+@media (max-width: 640px) {
+  .conteudo { width: min(100% - 28px, 1160px); padding-top: 26px; }
+}

@@ -1,0 +1,15 @@
+[
+    {
+        "id": 1,
+        "nome": "Administrador",
+        "email": "admin@portal.com",
+        "senha_hash": "pbkdf2:sha256:1000000$SAS0T1vln1DPP7xq$029356a239f66fa82fa8bb5d93554caffc89330908f285cb458485a68306bbdc",
+        "foto_perfil": "static/images/default_avatar.png",
+        "data_cadastro": "2026-11-27 11:39:50",
+        "funcao": "admin",
+        "excluido": false,
+        "idade": null,
+        "peso": null,
+        "altura": null
+    }
+]
