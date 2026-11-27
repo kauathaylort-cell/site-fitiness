@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% block titulo %}Sobre{% endblock %}
+
+{% block conteudo %}
+<section class="cartao sobre">
+    <img class="sobre-logo" src="{{ url_for('static', filename='images/logo.png') }}" alt="Logotipo do portal">
+    <h1>Sobre o Portal</h1>
+    <p class="sobre-lead">
+        O <strong>Portal Saúde &amp; Bem-Estar</strong> é um projeto acadêmico que reúne informação sobre hábitos
+        saudáveis e um sistema completo de contas de usuário.
+    </p>
+
+    <div class="sobre-grade">
+        <div>
+            <h2>O que você encontra aqui</h2>
+            <ul>
+                <li>Conteúdo sobre alimentação, atividade física, sono e saúde mental;</li>
+                <li>Calculadora de IMC com a faixa de peso saudável;</li>
+                <li>Perfil pessoal com metas e dados de saúde;</li>
+                <li>Painel administrativo para gestão das contas.</li>
+            </ul>
+        </div>
+        <div>
+            <h2>Como foi construído</h2>
+            <ul>
+                <li><strong>Back-end:</strong> Python + Flask;</li>
+                <li><strong>Front-end:</strong> HTML, CSS e JavaScript;</li>
+                <li><strong>Dados:</strong> arquivo <code>data/database.json</code>;</li>
+                <li><strong>Segurança:</strong> senhas com hash PBKDF2-SHA256, sessão assinada e rotas protegidas (401/403).</li>
+            </ul>
+        </div>
+    </div>
+
+    <p class="aviso-saude">
+        As informações deste portal têm caráter educativo e não substituem a orientação de um profissional de saúde.
+    </p>
+</section>
+{% endblock %}

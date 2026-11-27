@@ -1,0 +1,29 @@
+<header class="topo">
+    <div class="topo-interno">
+        <a class="marca" href="{{ url_for('index') }}">Portal Saúde &amp; Bem-Estar</a>
+
+        <button class="menu-toggle" type="button" aria-label="Abrir menu" aria-expanded="false" data-menu-toggle>
+            <span></span><span></span><span></span>
+        </button>
+
+        <nav class="menu" id="menu" aria-label="Navegação principal">
+            <a href="{{ url_for('index') }}" class="{{ 'ativo' if request.endpoint == 'index' }}">Início</a>
+            <a href="{{ url_for('sobre') }}" class="{{ 'ativo' if request.endpoint == 'sobre' }}">Sobre</a>
+
+            {% if usuario_logado %}
+                <a href="{{ url_for('profile') }}" class="{{ 'ativo' if request.endpoint in ('profile', 'editar_usuario') }}">Perfil</a>
+                {% if usuario_logado.funcao == 'admin' %}
+                <a href="{{ url_for('admin_dashboard') }}" class="{{ 'ativo' if request.endpoint and request.endpoint.startswith('admin') }}">Admin</a>
+                {% endif %}
+                <form method="post" action="{{ url_for('logout') }}" class="form-menu">
+                    <button type="submit" class="menu-link">Sair</button>
+                </form>
+            {% else %}
+                <a href="{{ url_for('login') }}" class="{{ 'ativo' if request.endpoint in ('login', 'register') }}">Login</a>
+                <a href="{{ url_for('profile') }}">Perfil
+                    <svg class="ico-cadeado" viewBox="0 0 24 24" width="15" height="15" fill="currentColor" aria-hidden="true"><path d="M17 9V7a5 5 0 0 0-10 0v2H5v12h14V9h-2zm-8-2a3 3 0 0 1 6 0v2H9V7z"/></svg>
+                </a>
+            {% endif %}
+        </nav>
+    </div>
+</header>

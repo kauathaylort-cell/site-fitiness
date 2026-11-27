@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% from "_macros.html" import campo_senha %}
+{% block titulo %}Login{% endblock %}
+
+{% block conteudo %}
+<section class="cartao-form cartao-login">
+    <h1 class="titulo-esq">Entrar na sua conta</h1>
+
+    {% if erro %}
+    <div class="alerta alerta-erro" role="alert">{{ erro }}</div>
+    {% endif %}
+
+    <form method="post" action="{{ url_for('login') }}">
+        <div class="campo">
+            <label for="email">Usuário/E-mail</label>
+            <input type="email" id="email" name="email" value="{{ email }}"
+                   placeholder="Usuário/E-mail" autocomplete="username" required autofocus>
+        </div>
+
+        {{ campo_senha("senha", "senha", "Senha", capslock=true) }}
+
+        <div class="link-direita">
+            <a href="{{ url_for('esqueci_senha') }}">Esqueceu a senha?</a>
+        </div>
+
+        <button type="submit" class="btn btn-primario btn-bloco">Entrar</button>
+    </form>
+
+    <p class="form-rodape">Ainda não tem conta? <a href="{{ url_for('register') }}">Cadastre-se</a></p>
+</section>
+{% endblock %}

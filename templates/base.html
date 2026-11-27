@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{% block titulo %}Início{% endblock %} · Portal Saúde &amp; Bem-Estar</title>
+    <link rel="icon" href="{{ url_for('static', filename='icons/favicon.ico') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/base.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+{% include "header.html" %}
+
+<main class="conteudo">
+    {% with mensagens = get_flashed_messages(with_categories=true) %}
+    {% if mensagens %}
+    <div class="flashes">
+        {% for categoria, msg in mensagens %}
+        <div class="alerta alerta-{{ categoria }}" role="status">
+            <span>{{ msg }}</span>
+            <button type="button" class="alerta-fechar" aria-label="Fechar" data-fechar>&times;</button>
+        </div>
+        {% endfor %}
+    </div>
+    {% endif %}
+    {% endwith %}
+
+    {% block conteudo %}{% endblock %}
+</main>
+
+<footer class="rodape">
+    <p>&copy; 2026 Portal Saúde &amp; Bem-Estar. Todos os direitos reservados.</p>
+</footer>
+
+<script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>

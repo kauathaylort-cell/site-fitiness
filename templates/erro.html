@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% block titulo %}Erro {{ codigo }}{% endblock %}
+
+{% block conteudo %}
+<section class="cartao-erro cartao-erro-{{ codigo }}">
+    <div class="erro-icone">
+        {% if codigo == 401 %}
+        {# cadeado dourado com sinal de proibido #}
+        <svg viewBox="0 0 96 96" width="96" height="96" aria-hidden="true">
+            <path d="M28 44V32a20 20 0 0 1 40 0v12" fill="none" stroke="#b07a1a" stroke-width="9" stroke-linecap="round"/>
+            <rect x="18" y="42" width="52" height="42" rx="7" fill="#f6b92f" stroke="#a8721a" stroke-width="3"/>
+            <circle cx="44" cy="60" r="6" fill="#7a4d0a"/><rect x="41.5" y="62" width="5" height="12" rx="2" fill="#7a4d0a"/>
+            <circle cx="72" cy="26" r="15" fill="#fbd276" stroke="#d98a12" stroke-width="5"/>
+            <line x1="62" y1="36" x2="82" y2="16" stroke="#d98a12" stroke-width="5" stroke-linecap="round"/>
+        </svg>
+        {% elif codigo == 403 %}
+        {# escudo vermelho #}
+        <svg viewBox="0 0 96 96" width="80" height="80" aria-hidden="true">
+            <path d="M48 8 16 20v24c0 22 14 38 32 44 18-6 32-22 32-44V20L48 8z" fill="#fff" stroke="#c0282d" stroke-width="7" stroke-linejoin="round"/>
+            <path d="M48 8 16 20v24c0 22 14 38 32 44V8z" fill="#c0282d"/>
+        </svg>
+        {% else %}
+        <svg viewBox="0 0 96 96" width="80" height="80" aria-hidden="true">
+            <circle cx="48" cy="48" r="38" fill="#fff" stroke="#5aa865" stroke-width="7"/>
+            <line x1="48" y1="26" x2="48" y2="52" stroke="#1b4332" stroke-width="8" stroke-linecap="round"/>
+            <circle cx="48" cy="67" r="5" fill="#1b4332"/>
+        </svg>
+        {% endif %}
+    </div>
+
+    <h1 class="erro-titulo">{{ titulo }}</h1>
+    <h2 class="erro-subtitulo">{{ subtitulo }}</h2>
+    <p class="erro-texto">{{ mensagem }}</p>
+    <a class="btn btn-primario {{ 'btn-bloco' if codigo == 403 }}" href="{{ url_for(destino) }}">{{ botao }}</a>
+</section>
+{% endblock %}

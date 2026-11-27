@@ -1,0 +1,71 @@
+{% extends "base.html" %}
+{% from "_macros.html" import campo_senha, erros_box, campo_foto %}
+
+{% set titulos = {
+    'self': 'Atualizar Dados do Usuário',
+    'admin_edit': 'Editar Usuário',
+    'admin_novo': 'Novo Usuário'
+} %}
+{% if modo == 'self' %}
+    {% set acao = url_for('editar_usuario') %}
+{% elif modo == 'admin_edit' %}
+    {% set acao = url_for('admin_editar', uid=alvo.id) %}
+{% else %}
+    {% set acao = url_for('admin_novo') %}
+{% endif %}
+{% set funcao_atual = alvo.funcao if alvo else '' %}
+
+{% block titulo %}{{ titulos[modo] }}{% endblock %}
+
+{% block conteudo %}
+<section class="cartao-form cartao-largo">
+    <h1 class="titulo-centro">{{ titulos[modo] }}</h1>
+    {% if modo == 'admin_edit' %}
+    <p class="subtitulo-form">Conta #{{ alvo.id }}
+        {% if alvo.excluido %}<span class="selo selo-excluido">Excluído</span>{% endif %}</p>
+    {% endif %}
+
+    {{ erros_box(erros) }}
+
+    <form method="post" action="{{ acao }}" enctype="multipart/form-data">
+        <div class="campo campo-compacto">
+            <label for="nome">Nome Completo</label>
+            <input type="text" id="nome" name="nome" value="{{ form.nome }}" minlength="3" maxlength="100" required>
+        </div>
+
+        <div class="campo campo-compacto">
+            <label for="email">Usuário / E-mail</label>
+            <input type="email" id="email" name="email" value="{{ form.email }}" required>
+        </div>
+
+        {% if modo == 'admin_novo' %}
+            {{ campo_senha("nova_senha", "nova_senha", "Senha", autocomplete="new-password", capslock=true, forca=true, minlen=6) }}
+            {{ campo_senha("confirmar_senha", "confirmar_senha", "Confirmar Senha", autocomplete="new-password", minlen=6) }}
+        {% else %}
+            {{ campo_senha("nova_senha", "nova_senha", "Nova Senha (deixe em branco para manter)", obrigatorio=false,
+                           autocomplete="new-password", capslock=true, forca=true, minlen=6) }}
+        {% endif %}
+
+        <div class="campo campo-compacto">
+            <label for="funcao">Função</label>
+            <select id="funcao" name="funcao" data-funcao-select data-atual="{{ funcao_atual if modo == 'self' else 'admin' }}">
+                <option value="comum" {{ 'selected' if form.funcao != 'admin' }}>Comum</option>
+                <option value="admin" {{ 'selected' if form.funcao == 'admin' }}>Admin</option>
+            </select>
+        </div>
+
+        {% if modo == 'self' %}
+        <div class="campo campo-compacto" id="campo-codigo-admin" {{ 'hidden' if form.funcao != 'admin' or funcao_atual == 'admin' }}>
+            <label for="codigo_admin">Código de autorização de administrador</label>
+            <input type="password" id="codigo_admin" name="codigo_admin" autocomplete="off">
+            <small class="dica">Necessário para se tornar administrador.</small>
+        </div>
+        {% endif %}
+
+        <div class="linha-3">
+            <div class="campo campo-compacto">
+                <label for="idade">Idade</label>
+                <input type="text" inputmode="numeric" id="idade" name="idade" value="{{ form.idade }}" placeholder="anos">
+            </div>
+            <div class="campo campo-compacto">
+                <label for="peso">Peso (kg)</label>

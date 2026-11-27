@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+{% from "_macros.html" import campo_senha, erros_box, campo_foto %}
+{% block titulo %}Cadastro{% endblock %}
+
+{% block conteudo %}
+<section class="cartao-form cartao-largo">
+    <h1 class="titulo-centro">Criar Nova Conta</h1>
+
+    {{ erros_box(erros) }}
+
+    <form method="post" action="{{ url_for('register') }}" enctype="multipart/form-data">
+        <div class="campo campo-compacto">
+            <label for="nome">Nome Completo</label>
+            <input type="text" id="nome" name="nome" value="{{ form.nome }}" minlength="3" maxlength="100"
+                   autocomplete="name" required autofocus>
+        </div>
+
+        <div class="campo campo-compacto">
+            <label for="email">Usuário / E-mail</label>
+            <input type="email" id="email" name="email" value="{{ form.email }}" autocomplete="email" required>
+        </div>
+
+        {{ campo_senha("senha", "senha", "Senha", autocomplete="new-password", capslock=true, forca=true, minlen=6) }}
+        {{ campo_senha("confirmar_senha", "confirmar_senha", "Confirmar Senha", autocomplete="new-password", minlen=6) }}
+
+        <div class="campo campo-compacto">
+            <label for="funcao">Função</label>
+            <select id="funcao" name="funcao" data-funcao-select data-atual="">
+                <option value="comum" {{ 'selected' if form.funcao != 'admin' }}>Comum</option>
+                <option value="admin" {{ 'selected' if form.funcao == 'admin' }}>Admin</option>
+            </select>
+        </div>
+
+        <div class="campo campo-compacto" id="campo-codigo-admin" {{ 'hidden' if form.funcao != 'admin' }}>
+            <label for="codigo_admin">Código de autorização de administrador</label>
+            <input type="password" id="codigo_admin" name="codigo_admin" autocomplete="off">
+            <small class="dica">Necessário apenas para criar uma conta de administrador.</small>
+        </div>
+
+        {{ campo_foto() }}
+
+        <button type="submit" class="btn btn-primario btn-bloco">Cadastrar Usuário</button>
+    </form>
+
+    <p class="form-rodape">Já possui conta? <a href="{{ url_for('login') }}">Entrar</a></p>
+</section>
+{% endblock %}

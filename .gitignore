@@ -1,0 +1,10 @@
+# Ambiente virtual, variáveis de ambiente e cache
+venv/
+.env
+__pycache__/
+*.pyc
+
+# Arquivos temporários do banco e uploads locais
+data/*.tmp
+static/uploads/*
+!static/uploads/.gitkeep

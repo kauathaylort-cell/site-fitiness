@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+{% from "_macros.html" import avatar %}
+{% block titulo %}Meu Perfil{% endblock %}
+
+{% block conteudo %}
+<section class="cartao-perfil">
+    <span class="faixa-funcao">Função: {{ 'Admin' if usuario.funcao == 'admin' else 'Comum' }}</span>
+
+    <div class="perfil-topo">
+        {{ avatar(usuario, "avatar-perfil") }}
+        <div>
+            <h1>{{ usuario.nome }}</h1>
+            <p class="perfil-email">{{ usuario.email }}</p>
+        </div>
+    </div>
+
+    <div class="perfil-dados">
+        <div class="coluna">
+            <p><strong>E-mail:</strong> {{ usuario.email }}</p>
+            <p><strong>Idade:</strong> {% if usuario.idade %}{{ usuario.idade }} anos{% else %}<span class="nao-informado">não informada</span>{% endif %}</p>
+            <p><strong>Membro desde:</strong> {{ usuario.data_cadastro | data_br }}</p>
+        </div>
+        <div class="coluna coluna-dir">
+            <p><strong>Peso:</strong> {% if usuario.peso %}{{ usuario.peso }} kg{% else %}<span class="nao-informado">não informado</span>{% endif %}</p>
+            <p><strong>Altura:</strong> {% if usuario.altura %}{{ usuario.altura }} m{% else %}<span class="nao-informado">não informada</span>{% endif %}</p>
+        </div>
+    </div>
+
+    <h2 class="metas-titulo">Minhas Metas</h2>
+    <ul class="metas" data-metas>
+        <li><label><input type="checkbox" data-meta="imc" checked><span class="marca-meta"></span> Calcular o IMC mensalmente</label></li>
+        <li><label><input type="checkbox" data-meta="exercicio" checked><span class="marca-meta"></span> Praticar atividade física 3x por semana</label></li>
+        <li><label><input type="checkbox" data-meta="alimentacao" checked><span class="marca-meta"></span> Manter uma alimentação balanceada</label></li>
+    </ul>
+
+    <div class="acoes">
+        <a class="btn btn-primario" href="{{ url_for('editar_usuario') }}">Editar Perfil</a>
+        <a class="btn btn-contorno" href="{{ url_for('imc') }}">Calcular meu IMC</a>
+    </div>
+</section>
+{% endblock %}

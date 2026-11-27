@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+{% block titulo %}Painel Administrativo{% endblock %}
+
+{% block conteudo %}
+<section class="admin">
+    <div class="stats">
+        <div class="stat"><span class="stat-num">{{ stats.total }}</span><span class="stat-rot">Total de cadastros</span></div>
+        <div class="stat stat-verde"><span class="stat-num">{{ stats.ativos }}</span><span class="stat-rot">Contas ativas</span></div>
+        <div class="stat stat-vermelho"><span class="stat-num">{{ stats.excluidos }}</span><span class="stat-rot">Contas excluídas</span></div>
+        <div class="stat stat-azul"><span class="stat-num">{{ stats.admins }}</span><span class="stat-rot">Administradores</span></div>
+        <div class="stat stat-amarelo"><span class="stat-num">{{ stats.novos }}</span><span class="stat-rot">Novos (7 dias)</span></div>
+    </div>
+
+    <div class="cartao-admin">
+        <h1 class="admin-titulo">Painel Administrativo - Gestão de Usuários</h1>
+
+        <div class="admin-corpo">
+            <div class="admin-barra">
+                <div class="busca">
+                    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+                    <input type="search" id="filtro-usuarios" placeholder="Buscar por nome ou e-mail" aria-label="Buscar usuários">
+                </div>
+                <a class="btn btn-primario" href="{{ url_for('admin_novo') }}">
+                    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+                    Novo Usuário
+                </a>
+            </div>
+
+            <div class="tabela-wrap">
+                <table class="tabela" id="tabela-usuarios">
+                    <thead>
+                        <tr><th>ID</th><th>Nome</th><th>E-mail</th><th>Função</th><th>Status</th><th>Ações</th></tr>
+                    </thead>
+                    <tbody>
+                    {% for u in usuarios %}
+                        <tr class="{{ 'linha-excluida' if u.excluido }}">
+                            <td>{{ u.id }}</td>
+                            <td>{{ u.nome }}</td>
+                            <td>{{ u.email }}</td>
+                            <td><span class="selo selo-{{ u.funcao }}">{{ 'Admin' if u.funcao == 'admin' else 'Comum' }}</span></td>
+                            <td>
+                                {% if u.excluido %}<span class="selo selo-excluido">Excluído</span>
+                                {% else %}<span class="selo selo-ativo">Ativo</span>{% endif %}
+                            </td>
+                            <td class="col-acoes">
+                                <a class="icone-acao" href="{{ url_for('admin_editar', uid=u.id) }}" title="Editar" aria-label="Editar {{ u.nome }}">
+                                    <svg viewBox="0 0 24 24" width="21" height="21" fill="currentColor" aria-hidden="true"><path d="M3 17.25V21h3.75L17.81 9.94l-3.75-3.75L3 17.25zM20.71 7.04a1 1 0 0 0 0-1.41l-2.34-2.34a1 1 0 0 0-1.41 0l-1.83 1.83 3.75 3.75 1.83-1.83z"/></svg>
+                                </a>
+                                {% if u.excluido %}
+                                <form method="post" action="{{ url_for('admin_reativar', uid=u.id) }}" class="form-inline">

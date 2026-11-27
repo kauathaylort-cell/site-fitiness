@@ -1,0 +1,67 @@
+{% extends "base.html" %}
+{% block titulo %}Início{% endblock %}
+
+{% block conteudo %}
+<section class="hero">
+    <div class="hero-texto">
+        <img class="hero-logo" src="{{ url_for('static', filename='images/logo.png') }}" alt="Logotipo do Portal Saúde e Bem-Estar">
+        {% if usuario_logado %}
+            <p class="hero-sobre">Olá, {{ usuario_logado.nome.split()[0] }}!</p>
+            <h1>Que bom ter você de volta ao seu portal de bem-estar.</h1>
+        {% else %}
+            <p class="hero-sobre">Portal Saúde &amp; Bem-Estar</p>
+            <h1>Cuide de você, um hábito saudável por vez.</h1>
+        {% endif %}
+        <p>Informação confiável sobre alimentação, atividade física, sono e saúde mental, tudo em um só lugar.</p>
+        <div class="acoes">
+            {% if usuario_logado %}
+                <a class="btn btn-claro" href="{{ url_for('profile') }}">Ver meu perfil</a>
+                <a class="btn btn-contorno-claro" href="{{ url_for('imc') }}">Calcular meu IMC</a>
+            {% else %}
+                <a class="btn btn-claro" href="{{ url_for('register') }}">Criar conta grátis</a>
+                <a class="btn btn-contorno-claro" href="{{ url_for('login') }}">Já tenho conta</a>
+            {% endif %}
+        </div>
+    </div>
+    <aside class="hero-dica">
+        <span class="dica-rotulo">Dica do dia</span>
+        <p>{{ dica }}</p>
+    </aside>
+</section>
+
+<section class="secao">
+    <h2 class="secao-titulo">Pilares do bem-estar</h2>
+    <div class="grade-cartoes">
+        <article class="cartao cartao-tema">
+            <div class="tema-ico">🥗</div>
+            <h3>Alimentação</h3>
+            <p>Prefira alimentos in natura, varie as cores do prato e mantenha-se hidratado durante o dia.</p>
+        </article>
+        <article class="cartao cartao-tema">
+            <div class="tema-ico">🏃</div>
+            <h3>Atividade física</h3>
+            <p>Pelo menos 150 minutos de atividade moderada por semana ajudam coração, ossos e humor.</p>
+        </article>
+        <article class="cartao cartao-tema">
+            <div class="tema-ico">😴</div>
+            <h3>Sono</h3>
+            <p>Horários regulares e menos telas à noite melhoram a qualidade do descanso.</p>
+        </article>
+        <article class="cartao cartao-tema">
+            <div class="tema-ico">🧘</div>
+            <h3>Saúde mental</h3>
+            <p>Pausas, respiração, convivência e, quando preciso, apoio profissional fazem diferença.</p>
+        </article>
+    </div>
+</section>
+
+<section class="secao">
+    <div class="cartao chamada-imc">
+        <div>
+            <h2>Qual é o seu IMC?</h2>
+            <p>Use nossa calculadora para conhecer seu Índice de Massa Corporal e a faixa de peso considerada saudável para a sua altura.</p>
+        </div>
+        <a class="btn btn-primario" href="{{ url_for('imc') }}">Abrir calculadora</a>
+    </div>
+</section>
+{% endblock %}
